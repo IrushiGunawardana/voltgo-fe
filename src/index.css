@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* EV Charging Admin Design System - Electric & Modern */
+
+@layer base {
+  :root {
+    /* Brand Colors - Electric Theme */
+    --brand-indigo: 232 100% 68%;           /* Electric Indigo #5B6CFF */
+    --brand-teal: 166 100% 41%;             /* Neo-Teal #00D1B2 */
+    --brand-saffron: 39 90% 53%;            /* Saffron Glow #F4A71D */
+    --brand-coral: 358 100% 67%;            /* Coral Punch #FF5A5F */
+    --brand-midnight: 225 52% 9%;           /* Midnight Slate #0B1220 */
+    --brand-mist: 225 43% 98%;              /* Cloud Mist #F5F7FB */
+    --brand-steel: 220 9% 46%;              /* Steel #6B7280 */
+
+    /* Semantic Tokens */
+    --background: var(--brand-mist);
+    --foreground: var(--brand-midnight);
+
+    --card: 0 0% 100%;
+    --card-foreground: var(--brand-midnight);
+
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--brand-midnight);
+
+    --primary: var(--brand-indigo);
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 225 25% 95%;
+    --secondary-foreground: var(--brand-midnight);
+
+    --muted: 225 25% 95%;
+    --muted-foreground: var(--brand-steel);
+
+    --accent: var(--brand-teal);
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: var(--brand-coral);
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 20% 90%;
+    --input: 225 20% 90%;
+    --ring: var(--brand-indigo);
+
+    /* Custom Gradients */
+    --gradient-brand: linear-gradient(135deg, hsl(var(--brand-indigo)), hsl(var(--brand-teal)), hsl(var(--brand-saffron)));
+    --gradient-electric: linear-gradient(135deg, hsl(var(--brand-indigo)), hsl(var(--brand-teal)));
+    --gradient-warm: linear-gradient(135deg, hsl(var(--brand-saffron)), hsl(var(--brand-coral)));
+
+    /* Shadows */
+    --shadow-soft: 0 6px 24px rgba(11, 18, 32, 0.08);
+    --shadow-focus: 0 0 0 3px hsl(var(--brand-indigo) / 0.35);
+    --shadow-glow: 0 0 20px hsl(var(--brand-indigo) / 0.25);
+
+    /* Animation */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s ease-out;
+
+    --radius: 0.5rem;
+
+    /* Mobile optimizations */
+    --mobile-safe-area-top: env(safe-area-inset-top);
+    --mobile-safe-area-bottom: env(safe-area-inset-bottom);
+    --mobile-safe-area-left: env(safe-area-inset-left);
+    --mobile-safe-area-right: env(safe-area-inset-right);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    /* Mobile optimizations */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevent zoom on input focus on iOS */
+    font-size: 16px;
+  }
+
+  /* Touch-friendly interactions */
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+
+  /* Mobile-specific breakpoints */
+  @screen xs {
+    /* Extra small screens */
+  }
+
+  /* Smooth scrolling for mobile */
+  @media (max-width: 1023px) {
+    * {
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* Prevent text selection on UI elements */
+  button, 
+  [role="button"], 
+  .touch-manipulation {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+}
